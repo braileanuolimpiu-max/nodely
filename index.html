@@ -96,8 +96,9 @@
   <p>© 2026 Nodely · <a href="mailto:braileanuolimpiu@gmail.com">Contact</a></p>
 </footer>
 <script>
-  // Public address of the Nodely API (e.g. https://api.example.com). Empty = form stays hidden.
-  var NODELY_API = '';
+  // The Nodely API: the same server when the site is served from the company
+  // domain (nodely.sugarssoft.com); empty elsewhere = the form stays hidden.
+  var NODELY_API = /(^|\.)sugarssoft\.com$/.test(location.hostname) ? location.origin : '';
   (function () {
     var f = document.getElementById('notify');
     if (!f || !NODELY_API || !window.fetch) return; // no form after launch
