@@ -314,3 +314,8 @@ ol.steps li::before {
 [dir="rtl"] ol.steps::before { left: auto; right: 17px; }
 [dir="rtl"] ol.steps li { padding: 10px 56px 10px 0; }
 [dir="rtl"] ol.steps li::before { left: auto; right: 0; }
+
+/* App Store badge on the invite page (iPhone and iPad). */
+.store-badge { display: inline-block; line-height: 0; }
+.store-badge img { width: 160px; height: auto; }
+.store-badge[aria-disabled="true"] { opacity: 0.55; pointer-events: none; }

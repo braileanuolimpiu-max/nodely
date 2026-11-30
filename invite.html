@@ -96,6 +96,23 @@
       setTimeout(function () { location.href = store; }, 2500);
     }
   }
+
+  // iPhone and iPad: the App Store instead of Google Play. iOS has no install
+  // referrer, so the friend's code is typed on the Friends page (shown above).
+  // Set APP_STORE to the listing URL once the app is on the App Store.
+  var APP_STORE = '';
+  var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isIOS) {
+    var play = document.getElementById('play');
+    var badge = document.createElement('a');
+    badge.className = 'store-badge';
+    badge.innerHTML = '<img src="img/appstore-badge.svg" alt="Download on the App Store" width="160" height="53">';
+    if (APP_STORE) badge.href = APP_STORE; else badge.setAttribute('aria-disabled', 'true');
+    play.parentNode.replaceChild(badge, play);
+    document.querySelector('ol.steps').hidden = true;
+    document.getElementById('manual').hidden = !code;
+  }
 </script>
 </body>
 </html>
