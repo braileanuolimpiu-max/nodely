@@ -42,12 +42,30 @@ body {
   min-height: 100vh;
   color: var(--ink);
   font: 16px/1.65 "Fredoka", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  /* The board's dot grid over a soft gradient. */
-  background:
-    radial-gradient(circle, var(--dot) 1.6px, transparent 1.8px) 0 0 / 26px 26px,
-    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
   background-attachment: fixed;
 }
+
+/* Screenshots from the store listing: a row on wide screens, a swipeable strip on phones. */
+.shots {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(180px, 1fr);
+  gap: 18px;
+  max-width: 1000px;
+  margin: 34px auto 18px;
+  padding: 0 16px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.shots::-webkit-scrollbar { display: none; }
+.shots img {
+  width: 100%; height: auto; border-radius: 22px;
+  scroll-snap-align: center;
+  box-shadow: var(--shadow);
+}
+@media (max-width: 700px) { .shots { grid-auto-columns: 62%; } }
 
 /* ── Header ──────────────────────────────────────────────────────────── */
 header {
