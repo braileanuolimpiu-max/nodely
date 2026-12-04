@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://nodely.sugarssoft.com/invite.html">
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261204">
 </head>
 <body>
 <header>
@@ -87,6 +87,10 @@
   // install referrer; the app reads it on its first launch.
   var code = (new URLSearchParams(location.search).get('c') || '')
     .toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  // Google Play launch: December 15, 10:00 in Moldova. Before it the Play
+  // page doesn't exist yet, so the button is shown inactive with its date.
+  var PLAY_LAUNCH = Date.UTC(2026, 11, 15, 8);
+  var playLive = Date.now() >= PLAY_LAUNCH;
   if (code) {
     var store = 'https://play.google.com/store/apps/details?id=com.sugarsoftware.link'
       + '&referrer=' + encodeURIComponent('invite=' + code + '&utm_source=invite');
@@ -95,7 +99,7 @@
     document.getElementById('code-wrap').hidden = false;
     document.getElementById('manual').hidden = false;
     // Android: straight to the store after a moment.
-    if (/Android/i.test(navigator.userAgent)) {
+    if (playLive && /Android/i.test(navigator.userAgent)) {
       setTimeout(function () { location.href = store; }, 2500);
     }
   }
@@ -114,6 +118,17 @@
     play.parentNode.replaceChild(badge, play);
     document.querySelector('ol.steps').hidden = true;
     document.getElementById('manual').hidden = !code;
+  } else if (!playLive) {
+    var soon = document.getElementById('play');
+    soon.removeAttribute('href');
+    soon.setAttribute('aria-disabled', 'true');
+    soon.classList.add('is-soon');
+    var tag = document.createElement('span');
+    tag.className = 'soon-tag';
+    tag.textContent = new Intl.DateTimeFormat(navigator.language || 'en',
+      { day: 'numeric', month: 'long' }).format(new Date(PLAY_LAUNCH));
+    soon.parentNode.appendChild(document.createElement('br'));
+    soon.parentNode.appendChild(tag);
   }
 </script>
 </body>
